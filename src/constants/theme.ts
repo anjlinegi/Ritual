@@ -63,3 +63,42 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/**
+ * "rit" design system — pastel palette (colorhunt 9fa1ff-b5baff-aee2ff-d9f9df) + tokens.
+ * Light-first, soft lavender/mint aesthetic; dark mode can be layered on later.
+ */
+export const Palette = {
+  // Pastel swatches (source palette)
+  periwinkle: '#9FA1FF',
+  lavender: '#B5BAFF',
+  sky: '#AEE2FF',
+  mint: '#D9F9DF',
+  // Deeper shades for 3D button edges / pressed states
+  periwinkleDeep: '#7C7EF0',
+  lavenderDeep: '#9499F0',
+  skyDeep: '#86CBF2',
+  mintDeep: '#AEE8BC',
+  // Pastel danger (added to round out the system)
+  coral: '#FF9AA8',
+  coralDeep: '#F2768A',
+  // Cool indigo-tinted neutrals
+  ink: '#3A3A5C', // primary text
+  inkMuted: '#7C7C9C', // secondary text
+  inkFaint: '#B4B4CC', // tertiary text / disabled label
+  line: '#E7E7F5', // borders / dividers
+  surface: '#FFFFFF', // cards
+  surfaceAlt: '#EEEFFF', // subtle fills (selected, step chips)
+  background: '#F6F6FF', // screen background
+} as const;
+
+export const Radius = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  pill: 999,
+} as const;
+
+/** Depth of the 3D bottom edge on rit pressables. */
+export const ButtonEdge = 4;

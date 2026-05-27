@@ -1,3 +1,5 @@
+import { createContext, use, useCallback, useMemo, useState, type ReactNode } from 'react';
+
 import { Palette } from '@/constants/theme';
 
 export type RoutineTask = {
@@ -15,6 +17,12 @@ export type Routine = {
   tasks: RoutineTask[];
 };
 
+export type NewRoutineInput = {
+  title: string;
+  emoji?: string;
+  accent?: string;
+};
+
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 const task = (title: string, durationSec: number): RoutineTask => ({
@@ -24,7 +32,7 @@ const task = (title: string, durationSec: number): RoutineTask => ({
 });
 
 // Seed data so the UI has something to show. Replace with persistence later.
-export const SAMPLE_ROUTINES: Routine[] = [
+const SAMPLE_ROUTINES: Routine[] = [
   {
     id: 'morning',
     title: 'Morning Routine',
@@ -59,4 +67,46 @@ export function formatDuration(totalSec: number): string {
   const hours = Math.floor(mins / 60);
   const rem = mins % 60;
   return rem === 0 ? `${hours} hr` : `${hours} hr ${rem} min`;
+}
+
+type RoutinesContextValue = {
+  routines: Routine[];
+  getRoutine: (id: string) => Routine | undefined;
+  addRoutine: (input: NewRoutineInput) => Routine;
+};
+
+const RoutinesContext = createContext<RoutinesContextValue | null>(null);
+
+export function RoutinesProvider({ children }: { children: ReactNode }) {
+  const [routines, setRoutines] = useState<Routine[]>(SAMPLE_ROUTINES);
+
+  const addRoutine = useCallback((input: NewRoutineInput) => {
+    const routine: Routine = {
+      id: uid(),
+      title: input.title.trim(),
+      emoji: input.emoji ?? '✨',
+      accent: input.accent ?? Palette.periwinkle,
+      tasks: [],
+    };
+    setRoutines((prev) => [routine, ...prev]);
+    return routine;
+  }, []);
+
+  const getRoutine = useCallback(
+    (id: string) => routines.find((r) => r.id === id),
+    [routines],
+  );
+
+  const value = useMemo<RoutinesContextValue>(
+    () => ({ routines, getRoutine, addRoutine }),
+    [routines, getRoutine, addRoutine],
+  );
+
+  return <RoutinesContext value={value}>{children}</RoutinesContext>;
+}
+
+export function useRoutines(): RoutinesContextValue {
+  const ctx = use(RoutinesContext);
+  if (!ctx) throw new Error('useRoutines must be used within a RoutinesProvider');
+  return ctx;
 }

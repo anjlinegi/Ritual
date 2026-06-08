@@ -2,13 +2,32 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 
-import { RitCard, RitScreen, RitText } from '@/components/rit';
+import { RitButton, RitCard, RitScreen, RitText } from '@/components/rit';
 import { Palette } from '@/constants/theme';
 import { formatDuration, totalDurationSec, useRoutines } from '@/lib/routines';
 
 export default function RoutinesScreen() {
   const router = useRouter();
   const { routines } = useRoutines();
+
+  if (routines.length === 0) {
+    return (
+      <RitScreen contentContainerStyle={{ paddingBottom: 120 }}>
+        <View style={{ alignItems: 'center', gap: 10, paddingVertical: 48 }}>
+          <RitText style={{ fontSize: 52 }}>🌱</RitText>
+          <RitText variant="title">No routines yet</RitText>
+          <RitText variant="body" color={Palette.inkMuted} style={{ textAlign: 'center' }}>
+            Build your first ritual and start showing up every day.
+          </RitText>
+          <RitButton
+            label="Create your first routine"
+            onPress={() => router.push('/routine/new')}
+            style={{ alignSelf: 'stretch', marginTop: 8 }}
+          />
+        </View>
+      </RitScreen>
+    );
+  }
 
   return (
     <RitScreen contentContainerStyle={{ paddingBottom: 120 }}>

@@ -42,6 +42,19 @@ function ToggleRow({
   );
 }
 
+function InfoRow({ title, value }: { title: string; value: string }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', padding: 16 }}>
+      <RitText variant="bodyBold" style={{ flex: 1 }}>
+        {title}
+      </RitText>
+      <RitText variant="body" color={Palette.inkMuted} selectable>
+        {value}
+      </RitText>
+    </View>
+  );
+}
+
 export default function SettingsScreen() {
   const [sound, setSound] = useState(true);
   const [haptics, setHaptics] = useState(true);
@@ -59,6 +72,11 @@ export default function SettingsScreen() {
           value={reminders}
           onValueChange={setReminders}
         />
+      </RitCard>
+
+      <RitText variant="caption">About</RitText>
+      <RitCard style={{ padding: 0 }}>
+        <InfoRow title="Version" value="1.0.0" />
       </RitCard>
     </RitScreen>
   );
